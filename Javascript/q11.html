@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Maruti Car Survey</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 20px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 80%;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Maruti Model Survey</h2>
+
+    <div class="form-section">
+        <h3>Submit Survey Entry</h3>
+        <label for="citySelect">Select Metro City:</label>
+        <select id="citySelect">
+            <option value="Delhi">Delhi</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Kolkatta">Kolkatta</option>
+        </select>
+
+        <br><br>
+
+        <label for="modelSelect">Select Maruti Model:</label>
+        <select id="modelSelect">
+            <option value="Maruti-K10">Maruti-K10</option>
+            <option value="Zen-Astelo">Zen-Astelo</option>
+            <option value="Wagnor">Wagnor</option>
+            <option value="Maruti-SX4">Maruti-SX4</option>
+        </select>
+
+        <br><br>
+
+        <button onclick="addEntry()">Submit Entry</button>
+    </div>
+
+    <h3>Survey Report</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>City</th>
+                <th>Maruti-K10</th>
+                <th>Zen-Astelo</th>
+                <th>Wagnor</th>
+                <th>Maruti-SX4</th>
+            </tr>
+        </thead>
+        <tbody id="surveyTableBody">
+            <!-- Table rows will be generated here -->
+        </tbody>
+    </table>
+
+    <script>
+        // Data structure to hold counts for each city and model
+        const surveyData = {
+            "Delhi": { "Maruti-K10": 0, "Zen-Astelo": 0, "Wagnor": 0, "Maruti-SX4": 0 },
+            "Mumbai": { "Maruti-K10": 0, "Zen-Astelo": 0, "Wagnor": 0, "Maruti-SX4": 0 },
+            "Chennai": { "Maruti-K10": 0, "Zen-Astelo": 0, "Wagnor": 0, "Maruti-SX4": 0 },
+            "Kolkatta": { "Maruti-K10": 0, "Zen-Astelo": 0, "Wagnor": 0, "Maruti-SX4": 0 }
+        };
+
+        const cities = ["Delhi", "Mumbai", "Chennai", "Kolkatta"];
+        const models = ["Maruti-K10", "Zen-Astelo", "Wagnor", "Maruti-SX4"];
+
+        // Function to update the visual table
+        function updateTable() {
+            const tbody = document.getElementById('surveyTableBody');
+            tbody.innerHTML = ""; // Clear existing table rows
+
+            cities.forEach(city => {
+                const row = document.createElement('tr');
+
+                // Add City Name Cell
+                const cityCell = document.createElement('td');
+                cityCell.innerText = city;
+                row.appendChild(cityCell);
+
+                // Add count cells for each model
+                models.forEach(model => {
+                    const countCell = document.createElement('td');
+                    countCell.innerText = surveyData[city][model];
+                    row.appendChild(countCell);
+                });
+
+                tbody.appendChild(row);
+            });
+        }
+
+        // Function to handle the form submission
+        function addEntry() {
+            const selectedCity = document.getElementById('citySelect').value;
+            const selectedModel = document.getElementById('modelSelect').value;
+
+            // Increment the count in our data structure
+            surveyData[selectedCity][selectedModel]++;
+
+            // Refresh the table display
+            updateTable();
+        }
+
+        // Initial table load
+        updateTable();
+    </script>
+
+</body>
+
+</html>

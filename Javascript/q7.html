@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Birthdate Day Finder</title>
+</head>
+
+<body style="text-align: center; padding-top: 50px; font-family: Arial, sans-serif; background-color: #f4f4f9;">
+
+    <h2>Find Your Birthday Day</h2>
+    <p>Select your birthdate from the box below:</p>
+
+    <!-- User Input -->
+    <input type="date" id="birthDate" style="padding: 10px; font-size: 16px;">
+    <button onclick="findDay()" style="padding: 10px 20px; font-size: 16px; cursor: pointer;">Find Day</button>
+
+    <!-- Fallback display in case alert is blocked -->
+    <h3 id="resultDisplay" style="margin-top: 30px; color: #333;"></h3>
+
+    <script>
+        function findDay() {
+            // 1. Get the value from the date input
+            const dateInput = document.getElementById('birthDate').value;
+            const resultDisplay = document.getElementById('resultDisplay');
+
+            // 2. Validation: Check if the user selected a date
+            if (!dateInput) {
+                alert("Please select a valid date first!");
+                return;
+            }
+
+            const parts = dateInput.split('-');
+            const birthday = new Date(parts[0], parts[1] - 1, parts[2]);
+
+            // 4. Array to map day integers (0-6) to names
+            const daysOfWeek = [
+                "Sunday",
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday"
+            ];
+
+            // 5. Get the day index
+            const dayIndex = birthday.getDay();
+            const dayName = daysOfWeek[dayIndex];
+
+            // 6. Display in a message box AND on the page[cite: 2]
+            resultDisplay.innerText = "Result: You were born on a " + dayName;
+            alert("You were born on a: " + dayName);
+        }
+    </script>
+
+</body>
+
+</html>

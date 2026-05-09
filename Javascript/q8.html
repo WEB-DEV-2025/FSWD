@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Telephone Number Splitter</title>
+</head>
+
+<body style="font-family: Arial, sans-serif; padding: 30px; line-height: 1.6;">
+
+    <h2>Telephone Number Splitter</h2>
+    <p>Enter a phone number in the format: <strong>(555)555-5555</strong></p>
+
+    <!-- User Input -->
+    <div>
+        <label for="phoneInput">Input Number:</label>
+        <input type="text" id="phoneInput" placeholder="(555)555-5555">
+        <button onclick="splitPhoneNumber()">Extract Tokens</button>
+    </div>
+
+    <br>
+
+    <!-- Output Fields -->
+    <div>
+        <label for="areaCode">Area Code:</label>
+        <input type="text" id="areaCode" readonly>
+    </div>
+
+    <br>
+
+    <div>
+        <label for="sevenDigits">7-Digit Number:</label>
+        <input type="text" id="sevenDigits" readonly>
+    </div>
+
+    <script>
+        function splitPhoneNumber() {
+            // 1. Get the raw input string
+            const rawPhone = document.getElementById('phoneInput').value.trim();
+
+            // 2. Validate input format (Basic check)
+            if (!rawPhone.includes(')') || !rawPhone.includes('-')) {
+                alert("Please use the format (555)555-5555");
+                return;
+            }
+
+            /* 
+               3. Tokenization Process:
+               First, we split by ')' to separate the area code from the rest.
+               Example: "(555)555-5555" -> ["(555", "555-5555"]
+            */
+            const firstSplit = rawPhone.split(')');
+
+            // Extract and clean the area code (removing the leading '(')
+            const areaCodeToken = firstSplit[0].replace('(', '');
+
+            // The remaining part is "555-5555"
+            const remainingNumber = firstSplit[1];
+
+            /* 
+               4. Further Tokenization:
+               Use split('-') on the remaining part to get the 7-digit number tokens.
+            */
+            const secondSplit = remainingNumber.split('-');
+            const centralOfficeCode = secondSplit[0];
+            const lastFourDigits = secondSplit[1];
+
+            // 5. Update the display fields
+            document.getElementById('areaCode').value = areaCodeToken;
+            document.getElementById('sevenDigits').value = centralOfficeCode + "-" + lastFourDigits;
+        }
+    </script>
+
+</body>
+
+</html>

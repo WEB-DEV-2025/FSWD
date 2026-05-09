@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Account Validation Form</title>
+</head>
+
+<body>
+
+    <h2>Account Registration</h2>
+    <p>Please fill out the form below according to standard requirements.</p>
+
+    <form id="registrationForm">
+        <!-- a. Name Validation -->
+        <div>
+            <label for="userName">Name:</label><br>
+            <input type="text" id="userName" placeholder="Enter full name" required>
+            <small id="nameError" style="color: red;"></small>
+        </div><br>
+
+        <!-- b. E-Mail-id Validation -->
+        <div>
+            <label for="userEmail">E-Mail ID:</label><br>
+            <input type="email" id="userEmail" placeholder="example@domain.com" required>
+            <small id="emailError" style="color: red;"></small>
+        </div><br>
+
+        <!-- c. Password Validation -->
+        <div>
+            <label for="userPassword">Password:</label><br>
+            <input type="password" id="userPassword" placeholder="Min 8 characters" required>
+            <small id="passError" style="color: red;"></small>
+        </div><br>
+
+        <button type="submit">Submit Registration</button>
+    </form>
+
+    <h3 id="formSuccess" style="color: green;"></h3>
+
+    <script>
+        document.getElementById('registrationForm').addEventListener('submit', function (event) {
+            event.preventDefault(); // Stop form from refreshing the page
+
+            // Reset error messages
+            document.getElementById('nameError').innerText = "";
+            document.getElementById('emailError').innerText = "";
+            document.getElementById('passError').innerText = "";
+            document.getElementById('formSuccess').innerText = "";
+
+            // Fetch values
+            const name = document.getElementById('userName').value.trim();
+            const email = document.getElementById('userEmail').value.trim();
+            const password = document.getElementById('userPassword').value;
+
+            let isValid = true;
+
+            // a. Name Logic: Must not be empty and should contain only letters/spaces
+            const nameRegex = /^[A-Za-z\s]+$/;
+            if (!nameRegex.test(name)) {
+                document.getElementById('nameError').innerText = "Name should contain letters and spaces only.";
+                isValid = false;
+            }
+
+            // b. E-Mail Logic: Basic regex for standard email structure
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                document.getElementById('emailError').innerText = "Please enter a valid e-mail address.";
+                isValid = false;
+            }
+
+            // c. Password Logic: Standard condition (Minimum 8 characters)
+            if (password.length < 8) {
+                document.getElementById('passError').innerText = "Password must be at least 8 characters long.";
+                isValid = false;
+            }
+
+            // Final check
+            if (isValid) {
+                document.getElementById('formSuccess').innerText = "Form submitted successfully!";
+            }
+        });
+    </script>
+
+</body>
+
+</html>

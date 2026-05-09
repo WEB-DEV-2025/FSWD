@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Self-Modifying Page</title>
+</head>
+
+<body id="mainBody"
+    style="transition: background-color 1s ease; font-family: sans-serif; text-align: center; padding-top: 50px;">
+
+    <h1 id="heading">Original State</h1>
+    <p id="status">This page has not modified itself yet.</p>
+    <p><strong>Next modification in: </strong><span id="timer">60</span> seconds</p>
+
+    <div id="log" style="margin-top: 20px; color: #555;">
+        <p>Modification count: <span id="count">0</span></p>
+    </div>
+
+    <script>
+        let modificationCount = 0;
+        let timeLeft = 60;
+
+        // Function to modify the page content and style
+        function modifyPage() {
+            modificationCount++;
+
+            const body = document.getElementById('mainBody');
+            const heading = document.getElementById('heading');
+            const status = document.getElementById('status');
+            const countDisplay = document.getElementById('count');
+
+            // 1. Change Background Color randomly
+            const randomColor = "#" + Math.floor(Math.random() * 16777215).toString(16);
+            body.style.backgroundColor = randomColor;
+
+            // 2. Modify Text Content
+            heading.innerText = "Modification #" + modificationCount;
+            status.innerText = "The page last modified itself at: " + new Date().toLocaleTimeString();
+
+            // 3. Update the Count
+            countDisplay.innerText = modificationCount;
+
+            // Reset the visual timer
+            timeLeft = 60;
+        }
+
+        // Logic for the visual countdown timer
+        setInterval(() => {
+            timeLeft--;
+            document.getElementById('timer').innerText = timeLeft;
+            if (timeLeft <= 0) {
+                timeLeft = 60;
+            }
+        }, 1000);
+
+        // Logic to trigger the self-modification every 1 minute (60000ms)
+        setInterval(modifyPage, 60000);
+    </script>
+
+</body>
+
+</html>

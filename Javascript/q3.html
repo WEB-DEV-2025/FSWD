@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Country Capital Matcher</title>
+</head>
+
+<body>
+
+    <h2>Match the Country to its Capital</h2>
+    <p>Select a country and its corresponding capital from the lists below:</p>
+
+    <!-- Selection Lists -->
+    <label for="countrySelect">Select Country:</label>
+    <select id="countrySelect">
+        <option value="">--Choose Country--</option>
+        <option value="India">India</option>
+        <option value="France">France</option>
+        <option value="Japan">Japan</option>
+        <option value="Germany">Germany</option>
+        <option value="Canada">Canada</option>
+    </select>
+
+    <br><br>
+
+    <label for="capitalSelect">Select Capital:</label>
+    <select id="capitalSelect">
+        <option value="">--Choose Capital--</option>
+        <option value="Berlin">Berlin</option>
+        <option value="Tokyo">Tokyo</option>
+        <option value="New Delhi">New Delhi</option>
+        <option value="Ottawa">Ottawa</option>
+        <option value="Paris">Paris</option>
+    </select>
+
+    <br><br>
+
+    <button onclick="checkMatch()">Check Answer</button>
+
+    <!-- Feedback Area -->
+    <h3 id="feedback"></h3>
+
+    <script>
+        function checkMatch() {
+            // Data Store: Country names and their capitals
+            const countryData = {
+                "India": "New Delhi",
+                "France": "Paris",
+                "Japan": "Tokyo",
+                "Germany": "Berlin",
+                "Canada": "Ottawa"
+            };
+
+            // Get selected values
+            const selectedCountry = document.getElementById('countrySelect').value;
+            const selectedCapital = document.getElementById('capitalSelect').value;
+            const feedback = document.getElementById('feedback');
+
+            // Validation: Ensure both are selected
+            if (selectedCountry === "" || selectedCapital === "") {
+                feedback.innerText = "Please select both a country and a capital.";
+                feedback.style.color = "orange";
+                return;
+            }
+
+            // Matching Logic
+            const correctCapital = countryData[selectedCountry];
+
+            if (selectedCapital === correctCapital) {
+                feedback.innerText = "Correct answer!";
+                feedback.style.color = "green";
+            } else {
+                feedback.innerText = "Incorrect! The capital of " + selectedCountry + " is " + correctCapital + ".";
+                feedback.style.color = "red";
+            }
+        }
+    </script>
+
+</body>
+
+</html>

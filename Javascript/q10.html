@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Case Swapper</title>
+</head>
+
+<body style="font-family: sans-serif; padding: 20px;">
+
+    <h2>Case Swapper Logic</h2>
+    <p>Enter text to swap Upper Case to Lower Case and vice versa:</p>
+
+    <input type="text" id="userInput" placeholder="HeLLo WoRLD">
+    <button onclick="displaySwappedText()">Swap Case</button>
+
+    <h3 id="result" style="margin-top: 20px; color: #2c3e50;"></h3>
+
+    <script>
+        function swapCase(str) {
+            let swappedStr = "";
+
+            for (let i = 0; i < str.length; i++) {
+                let char = str[i];
+
+                // Check if the character is Upper Case
+                if (char === char.toUpperCase() && char !== char.toLowerCase()) {
+                    swappedStr += char.toLowerCase();
+                }
+                // Check if the character is Lower Case
+                else if (char === char.toLowerCase() && char !== char.toUpperCase()) {
+                    swappedStr += char.toUpperCase();
+                }
+                // If it's a number or symbol, leave it as is
+                else {
+                    swappedStr += char;
+                }
+            }
+            return swappedStr;
+        }
+
+        function displaySwappedText() {
+            const input = document.getElementById('userInput').value;
+            const output = swapCase(input);
+            document.getElementById('result').innerText = "Result: " + output;
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Credit Card Validator</title>
+</head>
+
+<body>
+
+    <h1>Credit Card Validator</h1>
+    <p>Enter your card number below to check its validity based on prefix and length.</p>
+
+    <!-- Form for user input -->
+    <form id="cardForm">
+        <label for="cardNumber">Card Number:</label>
+        <input type="text" id="cardNumber" placeholder="Enter number here">
+        <button type="submit">Validate</button>
+    </form>
+
+    <!-- Display area for results -->
+    <h3 id="displayResult"></h3>
+
+    <script>
+        document.getElementById('cardForm').addEventListener('submit', function (event) {
+            // Prevent the page from refreshing on submit
+            event.preventDefault();
+
+            // Get the input value and remove any spaces
+            const input = document.getElementById('cardNumber').value.replace(/\s+/g, '');
+            const resultElement = document.getElementById('displayResult');
+
+            // Card specifications from the provided table
+            const cards = [
+                {
+                    name: "Master Card",
+                    prefixes: ["51", "52", "53", "54", "55"],
+                    length: [16]
+                },
+                {
+                    name: "Visa",
+                    prefixes: ["4"],
+                    length: [13, 16]
+                },
+                {
+                    name: "American Express",
+                    prefixes: ["34", "37"],
+                    length: [15]
+                }
+            ];
+
+            let cardTypeFound = "";
+
+            // Logic to check prefix and length[cite: 1]
+            for (let i = 0; i < cards.length; i++) {
+                let card = cards[i];
+
+                // Check if the input starts with a valid prefix
+                let validPrefix = false;
+                for (let p = 0; p < card.prefixes.length; p++) {
+                    if (input.startsWith(card.prefixes[p])) {
+                        validPrefix = true;
+                        break;
+                    }
+                }
+
+                // Check if the input matches an allowed length
+                let validLength = card.length.includes(input.length);
+
+                if (validPrefix && validLength) {
+                    cardTypeFound = card.name;
+                    break;
+                }
+            }
+
+            // Update the UI with the result
+            if (cardTypeFound !== "") {
+                resultElement.innerText = "Status: Valid " + cardTypeFound;
+                resultElement.style.color = "green";
+            } else {
+                resultElement.innerText = "Status: Invalid Card Number";
+                resultElement.style.color = "red";
+            }
+        });
+    </script>
+
+</body>
+
+</html>

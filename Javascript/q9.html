@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>JS Problem Solver</title>
+</head>
+
+<body style="font-family: sans-serif; padding: 20px; background-color: #f4f4f4;">
+
+    <h2>JavaScript Problem Solver</h2>
+
+    <!-- Left-most Vowel Section -->
+    <div style="background: white; padding: 15px; margin-bottom: 20px; border-radius: 5px;">
+        <h3>Find Left-most Vowel</h3>
+        <input type="text" id="vowelText" placeholder="Enter a word...">
+        <button onclick="findVowel()">Find Position</button>
+        <p id="vowelResult" style="color: blue;"></p>
+    </div>
+
+    <!-- Reverse Number Section -->
+    <div style="background: white; padding: 15px; border-radius: 5px;">
+        <h3>Reverse Number Digits</h3>
+        <input type="number" id="numInput" placeholder="Enter number...">
+        <button onclick="reverseNum()">Reverse</button>
+        <p id="reverseResult" style="color: green;"></p>
+    </div>
+
+    <script>
+        // Problem a: Find the position of the left-most vowel
+        function findVowel() {
+            let str = document.getElementById('vowelText').value;
+            // search() uses a regular expression to find the first index of a vowel
+            // /i makes it case-insensitive
+            let pos = str.search(/[aeiou]/i);
+
+            let resultDisplay = document.getElementById('vowelResult');
+            if (pos === -1) {
+                resultDisplay.innerText = "No vowels found.";
+            } else {
+                resultDisplay.innerText = "The left-most vowel is at index: " + pos;
+            }
+        }
+
+        // Problem b: Reverse the digits of a number
+        function reverseNum() {
+            let val = document.getElementById('numInput').value;
+            if (val === "") return;
+
+            // Convert number to string, reverse it, and join back
+            let reversed = val.toString().split('').reverse().join('');
+
+            // Handle negative numbers if the minus sign ends up at the end
+            if (val < 0) {
+                reversed = "-" + reversed.replace('-', '');
+            }
+
+            document.getElementById('reverseResult').innerText = "Reversed: " + reversed;
+        }
+    </script>
+
+</body>
+
+</html>
